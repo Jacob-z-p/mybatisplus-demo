@@ -1,4 +1,4 @@
-package com.itheima.mp.domain.po;
+package com.jacobzp.mp.domain.po;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;

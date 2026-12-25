@@ -1,10 +1,7 @@
-package com.itheima.mp.mapper;
+package com.jacobzp.mp.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.itheima.mp.domain.po.User;
-import org.apache.ibatis.annotations.Param;
-
-import java.util.List;
+import com.jacobzp.mp.domain.po.User;
 
 public interface UserMapper extends BaseMapper<User> {
 

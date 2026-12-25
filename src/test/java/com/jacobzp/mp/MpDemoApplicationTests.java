@@ -1,4 +1,4 @@
-package com.itheima.mp;
+package com.jacobzp.mp;
 
 import org.junit.jupiter.api.Test;
 
