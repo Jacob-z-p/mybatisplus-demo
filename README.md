@@ -47,3 +47,32 @@ mp 通过扫描实体类，并基于 **反射** 获取实体类信息作为数�
   - 成员变量名不是数据库字段时（这个要加 `exist=false`）
 
 这些注解不用去记，关键就是需要的时候就去查官方文档：[mybatis-plus 常见注解]([注解配置 | MyBatis-Plus](https://baomidou.com/reference/annotation/))
+
+
+
+# MybatisPlus 常见配置
+
+常见配置：
+
+```yml
+mybatis-plus:
+  # 指定mybatis别名包扫描路径,用于给包中的类注册别名
+  type-aliases-package: com.jacobzp.mp.domain.po
+  # 指定 MyBatis Mapper 对应的 XML 文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 承自 MyBatis 原生支持的配置
+  configuration:
+    # 下划线转驼峰的映射开关
+    map-underscore-to-camel-case: true
+    # 二级缓存开关
+    cache-enabled: false
+  # 全局配置
+  global-config:
+    # 全局策略下的数据库配置
+    db-config:
+      # 全局默认主键类型
+      id-type: auto
+```
+
+
+
