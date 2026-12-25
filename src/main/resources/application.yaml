@@ -7,7 +7,7 @@ spring:
 
 logging:
   level:
-    com.itheima: debug
+    com.jacobzp: debug
   pattern:
     dateformat: HH:mm:ss
 
