@@ -20,3 +20,6 @@ public interface UserMapper extends BaseMapper<User> {
 }
 ```
 
+其中，泛型 `User` 就是对应的表的实体类。
+
+**第三步，调用对应的方法。**直接调用方法即可。
