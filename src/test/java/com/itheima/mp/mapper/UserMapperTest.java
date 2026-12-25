@@ -17,12 +17,12 @@ class UserMapperTest {
     @Test
     void testInsert() {
         User user = new User();
-        user.setId(5L);
-        user.setUsername("Lucy");
-        user.setPassword("123");
-        user.setPhone("18688990011");
-        user.setBalance(200);
-        user.setInfo("{\"age\": 24, \"intro\": \"英文老师\", \"gender\": \"female\"}");
+//        user.setId(5L);
+        user.setUsername("jacob-z-p");
+        user.setPassword("123456789");
+        user.setPhone("18688990022");
+        user.setBalance(20000);
+        user.setInfo("{\"age\": 23, \"intro\": \"数学老师\", \"gender\": \"male\"}");
         user.setCreateTime(LocalDateTime.now());
         user.setUpdateTime(LocalDateTime.now());
         userMapper.insert(user);

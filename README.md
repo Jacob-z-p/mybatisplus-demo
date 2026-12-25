@@ -23,3 +23,27 @@ public interface UserMapper extends BaseMapper<User> {
 其中，泛型 `User` 就是对应的表的实体类。
 
 **第三步，调用对应的方法。** 直接调用方法即可。
+
+
+
+# MybatisPlus 常见注解
+
+mp 通过扫描实体类，并基于 **反射** 获取实体类信息作为数据库表的信息。
+
+实体类常见约定：（约定大于配置）
+
+- 类名驼峰转下划线作为表名
+- 名为 `id` 的字段作为主键
+- 变量名驼峰转下划线作为表的字段名
+
+常见注解：
+
+- @TableName
+- @TableId：如果没有改配置，那么默认就是 `IdType.ASSIGN_ID`。
+- @TableField：
+  - 当成员变量名与数据库表字段名不一致时
+  - 当成员变量名以is开头且是布尔值时
+  -  成员变量名与数据库关键字冲突时（这个要加``符号）
+  - 成员变量名不是数据库字段时（这个要加 `exist=false`）
+
+这些注解不用去记，关键就是需要的时候就去查官方文档：[mybatis-plus 常见注解]([注解配置 | MyBatis-Plus](https://baomidou.com/reference/annotation/))
