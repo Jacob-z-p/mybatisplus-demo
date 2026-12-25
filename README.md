@@ -76,3 +76,111 @@ mybatis-plus:
 
 
 
+# 条件构造器
+
+下图展示条件构造器的继承关系：
+
+![](./img/001-条件构造器继承关系.svg)
+
+- 灰色：抽象类，提供公共功能。
+- 蓝色：查询构造器。
+- 绿色：更新构造器。
+- 箭头：从父类指向子类。
+
+
+
+**示例1：查询名字中带'o'的,存款大于等于1000的人的id、username、info、balance字段。**
+
+对应的 SQL 语句：
+
+```mysql
+SELECT id, username, info, balance
+FROM `user`
+WHERE username LIKE '%o%'
+  AND balance >= 1000;
+```
+
+对应的查询条件构造器为：
+
+```java
+QueryWrapper<User> wrapper = new QueryWrapper<User>()
+        .select("id", "username", "info", "balance")
+        .like("username", "o")
+        .ge("balance", 1000);
+```
+
+可以看出，如果只是查询，那么只需要一个条件构造器便可以覆盖整个查询 SQL。
+
+```java
+@Test
+void testQueryWrapper() {
+    /*
+     * 查询名字中带'o'的,存款大于等于1000的人的id、username、info、balance字段
+     */
+    // 1.构造查询条件
+    QueryWrapper<User> wrapper = new QueryWrapper<User>()
+            .select("id", "username", "info", "balance")
+            .like("username", "o")
+            .ge("balance", 1000);
+
+    // 2.查询
+    List<Map<String, Object>> users = userMapper.selectMaps(wrapper);
+    users.forEach(System.out::println);
+}
+```
+
+
+
+
+
+**示例2：更新用于名为 Jack 的用户的余额为2000。**
+
+对应的 SQL 语句：
+
+```mysql
+UPDATE `user`
+SET balance = 2000
+WHERE username = 'Jack';
+```
+
+对应的查询条件构造器为：
+
+```java
+QueryWrapper<User> wrapper = new QueryWrapper<User>().eq("username", "Jack");
+```
+
+那么如何更新呢？直接包装更新条件：
+
+```java
+User user = new User();
+user.setBalance(2000);
+```
+
+可以看出，查询条件构造器只能包装查询条件，对应的更新条件无法处理。
+
+```java
+@Test
+void testUpdateByQueryWrapper() {
+    /*
+     * 更新用于名为 Jack 的用户的余额为2000
+     */
+    // 1.要更新的数据
+    User user = new User();
+    user.setBalance(2000);
+
+    // 2.要更新的条件
+    QueryWrapper<User> wrapper = new QueryWrapper<User>().eq("username", "Jack");
+
+    // 3.更新
+    userMapper.update(user, wrapper);
+}
+```
+
+
+
+
+
+
+
+
+
